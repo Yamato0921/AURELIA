@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --color-night: #070A16;
+  --color-midnight: #0B1021;
+  --color-indigo-deep: #1E1B4B;
+  --color-aurelia-gold: #E5B869;
+  --color-warm-white: #F8F6F2;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.16), transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 36%),
+      radial-gradient(circle at 50% 95%, rgba(229, 184, 105, 0.08), transparent 42%),
+      #070A16;
+    color: #F8F6F2;
+    min-height: 100dvh;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(19, 24, 48, 0.78), rgba(11, 16, 33, 0.88));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+}
+
+.glass-gold {
+  background: linear-gradient(135deg, rgba(229, 184, 105, 0.16), rgba(99, 102, 241, 0.12));
+  border: 1px solid rgba(229, 184, 105, 0.28);
+}
+
+.aurelia-gradient-text {
+  background: linear-gradient(135deg, #FEF3C7 0%, #E5B869 50%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 184, 105, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(229, 184, 105, 0); }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.4s infinite;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
